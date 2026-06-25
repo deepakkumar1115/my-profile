@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deepak Kumar | Marine & Submarine Engineering Project Manager</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#F8FAFC',
+                100: '#E2E8F0',
+                200: '#CBD5E1',
+                300: '#94A3B8',
+                400: '#64748B',
+                500: '#475569',
+                600: '#334155',
+                700: '#1E293B',
+                800: '#0F172A',
+                900: '#00234B',   /* Corporate Navy */
+                950: '#001126',   /* Midnight Navy */
+              },
+              'teal-accent': '#00D1FF', /* Electric Accent */
+              'teal-glow': '#0099CC'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            fontSize: {
+              'xxs': '0.625rem',
+            },
+            boxShadow: {
+              'xxs': '0 1px 1px rgba(0,0,0,0.05)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom CSS layer -->
+    <style type="text/css">
+      .bg-grid-pattern {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(145, 175, 210, 0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(145, 175, 210, 0.05) 1px, transparent 1px);
+      }
+      .accent-pill {
+        background-color: #E0F7FA !important;
+        color: #006064 !important;
+        border: 1px solid #B2EBF2 !important;
+      }
+      /* Sonar wave animation */
+      @keyframes sonar {
+        0% { transform: scale(0.9); opacity: 0.8; }
+        100% { transform: scale(1.4); opacity: 0; }
+      }
+      .sonar-wave {
+        animation: sonar 3s infinite ease-out;
+      }
+    </style>
+  </head>
+  <body class="bg-white min-h-screen relative font-sans text-navy-900 selection:bg-teal-accent selection:text-navy-950">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-teal-accent z-50 transition-all duration-100" style="width: 0%;"></div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-transparent py-5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-12">
+          <!-- Brand Logo -->
+          <a href="#" class="flex items-center gap-3 group focus:outline-none">
+            <div class="w-10 h-10 bg-navy-800 border border-teal-accent/30 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:border-teal-accent group-hover:shadow-[0_0_12px_rgba(0,180,216,0.2)]">
+              <i data-lucide="anchor" class="w-5 h-5 text-teal-accent transition-transform duration-300 group-hover:rotate-12"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-white font-display text-lg font-bold tracking-tight leading-tight">
+                Deepak Kumar
+              </span>
+              <span class="text-navy-300 text-[10px] font-mono tracking-wider flex items-center gap-1.5 uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-accent animate-pulse"></span>
+                Ex-Indian Navy Submariner
+              </span>
+            </div>
+          </a>
+
+          <!-- Desktop Links -->
+          <div class="hidden lg:flex items-center gap-6">
+            <a href="#about" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="about">About</a>
+            <a href="#experience" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="experience">Experience</a>
+            <a href="#submarine-systems" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="submarine-systems">Marine Systems</a>
+            <a href="#skills" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="skills">Skills & Awards</a>
+            <a href="#certifications" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="certifications">Education & Certifications</a>
+            <a href="#contact" class="nav-link text-sm font-medium transition-colors py-1.5 px-3 rounded-md border border-transparent text-navy-200 hover:text-white hover:bg-navy-900/20" data-section="contact">Contact</a>
+
+            <!-- Print Mode Button -->
+            <button
+              id="btn-print-cv"
+              title="Print / View Print-friendly Resume"
+              class="ml-2 flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border border-teal-accent/40 text-teal-accent hover:bg-teal-accent hover:text-navy-950 rounded transition-all duration-300"
+            >
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print CV</span>
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <div class="lg:hidden flex items-center gap-2">
+            <button
+              id="btn-print-cv-mobile"
+              class="p-1.5 text-teal-accent border border-teal-accent/20 rounded hover:bg-navy-900"
+              title="Print Portfolio"
+            >
+              <i data-lucide="printer" class="w-4 h-4"></i>
+            </button>
+            <button
+              id="mobile-menu-toggle"
+              class="text-navy-200 hover:text-white p-2 rounded-lg hover:bg-navy-900/50 focus:outline-none"
+            >
+              <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-b border-navy-800/85">
+        <div class="px-4 pt-2 pb-6 space-y-2">
+          <a href="#about" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">About</a>
+          <a href="#experience" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">Experience</a>
+          <a href="#submarine-systems" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">Marine Systems</a>
+          <a href="#skills" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">Skills & Awards</a>
+          <a href="#certifications" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">Education & Certifications</a>
+          <a href="#contact" class="mobile-nav-link block px-4 py-2 rounded-lg text-base font-medium text-navy-200 hover:text-white hover:bg-navy-900/50">Contact</a>
+          <button
+            id="btn-print-cv-mobile-menu"
+            class="w-full flex items-center justify-center gap-2 px-4 py-2.5 mt-2 text-sm font-mono border border-teal-accent text-teal-accent hover:bg-teal-accent hover:text-navy-950 rounded-lg transition-all"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print Resume PDF</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+
+      <!-- Hero Section -->
+      <section id="hero" class="relative bg-gradient-to-b from-navy-950 to-navy-900 text-white py-16 lg:py-24 overflow-hidden">
+        <!-- Sonar radar sweep overlay -->
+        <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-navy-800/40 rounded-full pointer-events-none hidden lg:block">
+          <div class="absolute inset-0 border border-navy-800/30 rounded-full scale-75"></div>
+          <div class="absolute inset-0 border border-navy-800/20 rounded-full scale-50"></div>
+          <div class="absolute inset-0 border border-navy-800/10 rounded-full scale-25"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info Panel (Col span 5) -->
+            <div class="lg:col-span-5 space-y-6">
+
+
+              <h1 class="text-4xl sm:text-5xl font-display font-black tracking-tight leading-none text-white">
+                Deepak Kumar
+              </h1>
+
+              <p class="text-navy-300 font-mono text-xs sm:text-sm leading-relaxed border-l-2 border-teal-accent pl-4 py-1">
+                Manager | Marine Projects (NGOPV) & Submarine Systems (P75, SSK) | Ex-Indian Navy
+              </p>
+
+              <p class="text-navy-200 text-sm sm:text-base leading-relaxed">
+                Expert in submarine and shipborne systems, marine project execution, and site operations. 20 years of decorated naval service, now leading complex engineering projects at Siemens Energy.
+              </p>
+
+              <div class="flex flex-wrap gap-4 pt-2">
+                <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-accent hover:bg-teal-accent/90 text-navy-950 font-bold rounded-lg text-sm transition-all shadow-lg hover:scale-[1.02]">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Initiate Liaison</span>
+                </a>
+                <button onclick="document.getElementById('btn-print-cv').click()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-navy-900/80 hover:bg-navy-900 text-white border border-navy-800 hover:border-teal-accent/40 rounded-lg text-sm transition-all">
+                  <i data-lucide="file-text" class="w-4 h-4 text-teal-accent"></i>
+                  <span>View Print CV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Portrait Image Container (Col span 4) -->
+            <div class="lg:col-span-4 flex flex-col justify-center items-center w-full">
+              <div class="relative w-full max-w-[280px] aspect-square rounded-2xl p-2.5 bg-gradient-to-br from-navy-900 to-navy-950 border border-navy-800 hover:border-teal-accent/40 shadow-2xl transition-all duration-500 group select-none">
+                
+                <!-- Radar sweeps / hover effects -->
+                <div class="absolute inset-0 rounded-2xl border border-teal-accent/20 scale-[1.03] opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none sonar-wave"></div>
+                
+                <!-- Crosshair overlays -->
+                <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-teal-accent/40 group-hover:border-teal-accent group-hover:scale-110 transition-all duration-500"></div>
+                <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-teal-accent/40 group-hover:border-teal-accent group-hover:scale-110 transition-all duration-500"></div>
+                <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-teal-accent/40 group-hover:border-teal-accent group-hover:scale-110 transition-all duration-500"></div>
+                <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-teal-accent/40 group-hover:border-teal-accent group-hover:scale-110 transition-all duration-500"></div>
+
+                <!-- Actual Image -->
+                <div class="w-full h-full rounded-xl overflow-hidden bg-navy-950 relative border border-navy-800/80 flex items-center justify-center">
+                  <img id="profile-img" src="https://github.com/deepakkumar1115.png" alt="Deepak Kumar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerPolicy="no-referrer" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Dashboard Stats (Col span 3) -->
+            <div class="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4 w-full">
+              
+              <!-- Card 1 -->
+              <div class="p-4 bg-navy-900/60 border border-navy-800 hover:border-teal-accent/20 rounded-xl flex items-center gap-4 transition-all">
+                <div class="w-10 h-10 bg-navy-850 rounded-lg flex items-center justify-center text-teal-accent border border-navy-800">
+                  <i data-lucide="anchor" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-mono text-navy-400 uppercase">Naval Service</span>
+                  <span class="block text-base font-bold text-white tracking-tight">20 Years</span>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="p-4 bg-navy-900/60 border border-navy-800 hover:border-teal-accent/20 rounded-xl flex items-center gap-4 transition-all">
+                <div class="w-10 h-10 bg-navy-850 rounded-lg flex items-center justify-center text-teal-accent border border-navy-800">
+                  <i data-lucide="briefcase" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-mono text-navy-400 uppercase">Corporate Projects</span>
+                  <span class="block text-base font-bold text-white tracking-tight">Senior Level</span>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="p-4 bg-navy-900/60 border border-navy-800 hover:border-teal-accent/20 rounded-xl flex items-center gap-4 transition-all">
+                <div class="w-10 h-10 bg-navy-850 rounded-lg flex items-center justify-center text-teal-accent border border-navy-800">
+                  <i data-lucide="ship" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-mono text-navy-400 uppercase">Refit Projects</span>
+                  <span class="block text-base font-bold text-white tracking-tight">MDL Site</span>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="p-4 bg-navy-900/60 border border-navy-800 hover:border-teal-accent/20 rounded-xl flex items-center gap-4 transition-all">
+                <div class="w-10 h-10 bg-navy-850 rounded-lg flex items-center justify-center text-teal-accent border border-navy-800">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-mono text-navy-400 uppercase">Expertise</span>
+                  <span class="block text-base font-bold text-white tracking-tight">IPMS & APMS</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-24 bg-navy-50 relative overflow-hidden">
+        <!-- Radar background behind right column -->
+        <div class="absolute right-0 bottom-0 w-1/3 h-1/2 opacity-10 pointer-events-none hidden lg:block">
+          <svg class="w-full h-full text-navy-800" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="0.5" />
+            <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.5" />
+            <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2" />
+            <line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-width="0.5" />
+            <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="0.5" />
+          </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left Biography Column -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center gap-2">
+                  <i data-lucide="star" class="w-3.5 h-3.5 text-teal-accent fill-teal-accent"></i>
+                  Executive Summary
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-navy-900 tracking-tight">
+                  Two Decades of Precision, Leadership & Technical Excellence
+                </h2>
+              </div>
+
+              <p class="text-navy-700 leading-relaxed text-base sm:text-lg">
+                From serving 20 years in the Indian Navy to leading complex marine engineering projects at Siemens Energy, my career has been defined by precision, resilience, and technical excellence. I specialize in submarine and shipborne systems, marine project execution, and site operations, with hands-on expertise in IPMS, switchgear (LV/MV/HV), transformers, motors, and control systems. My naval experience shaped my ability to operate under high-pressure environments, solve critical technical issues, and lead teams with discipline and safety at the forefront. Currently, as a Manager (Marine Specialist) at Siemens Energy, I oversee site operations for critical submarine refit and upgrade projects at MDL (MRLC). My role spans technical coordination, customer service management, inspections, bidding support, and cross-functional stakeholder engagement involving OEMs, shipyards, and defense teams.
+              </p>
+
+              <!-- Naval Ribbon badge -->
+              <div class="p-5 rounded-xl bg-white border border-navy-100 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                <div class="flex -space-x-2 shrink-0">
+                  <div class="w-10 h-10 rounded-full bg-navy-800 border-2 border-white flex items-center justify-center text-teal-accent shadow">
+                    <i data-lucide="star" class="w-5 h-5 fill-teal-accent"></i>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-teal-accent border-2 border-white flex items-center justify-center text-navy-950 shadow">
+                    <i data-lucide="anchor" class="w-5 h-5"></i>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-navy-100 border-2 border-white flex items-center justify-center text-navy-800 font-mono font-bold text-xs shadow">
+                    20y
+                  </div>
+                </div>
+                <div class="text-center sm:text-left">
+                  <h4 class="font-semibold text-navy-900 text-sm">Commissioning Submarine Specialist</h4>
+                  <p class="text-xs text-navy-500 mt-0.5">
+                    Decorated with sea service medals and direct French OEM technical training on Scorpene-class automation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pillars Column -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              
+              <!-- Pillar 1 -->
+              <div class="p-5 bg-white border border-navy-100 rounded-xl hover:shadow-md transition-all duration-300 group hover:-translate-y-1 hover:border-teal-accent/30">
+                <div class="w-10 h-10 rounded-lg bg-navy-50 border border-navy-100 group-hover:bg-navy-900 group-hover:border-navy-800 flex items-center justify-center transition-all mb-4">
+                  <i data-lucide="cpu" class="w-5 h-5 text-navy-600 group-hover:text-teal-accent transition-colors"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy-900 text-base mb-2">Submarine & Shipborne Systems</h3>
+                <p class="text-xs text-navy-600 leading-relaxed">Comprehensive expertise in IPMS, APMS, power generation, distribution networks, and LV/MV/HV electrical automation switchboards.</p>
+              </div>
+
+              <!-- Pillar 2 -->
+              <div class="p-5 bg-white border border-navy-100 rounded-xl hover:shadow-md transition-all duration-300 group hover:-translate-y-1 hover:border-teal-accent/30">
+                <div class="w-10 h-10 rounded-lg bg-navy-50 border border-navy-100 group-hover:bg-navy-900 group-hover:border-navy-800 flex items-center justify-center transition-all mb-4">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-navy-600 group-hover:text-teal-accent transition-colors"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy-900 text-base mb-2">Site Leadership & Refit Management</h3>
+                <p class="text-xs text-navy-600 leading-relaxed">Expert on-site project operations at MDL for Medium Refit with Life Certification (MRLC) and vessel retrofitting.</p>
+              </div>
+
+              <!-- Pillar 3 -->
+              <div class="p-5 bg-white border border-navy-100 rounded-xl hover:shadow-md transition-all duration-300 group hover:-translate-y-1 hover:border-teal-accent/30">
+                <div class="w-10 h-10 rounded-lg bg-navy-50 border border-navy-100 group-hover:bg-navy-900 group-hover:border-navy-800 flex items-center justify-center transition-all mb-4">
+                  <i data-lucide="anchor" class="w-5 h-5 text-navy-600 group-hover:text-teal-accent transition-colors"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy-900 text-base mb-2">Defense & OEM Coordination</h3>
+                <p class="text-xs text-navy-600 leading-relaxed">Seamlessly bridging communication lines between Navy command, CQAE quality inspectors, MDL shipbuilders, and global OEMs.</p>
+              </div>
+
+              <!-- Pillar 4 -->
+              <div class="p-5 bg-white border border-navy-100 rounded-xl hover:shadow-md transition-all duration-300 group hover:-translate-y-1 hover:border-teal-accent/30">
+                <div class="w-10 h-10 rounded-lg bg-navy-50 border border-navy-100 group-hover:bg-navy-900 group-hover:border-navy-800 flex items-center justify-center transition-all mb-4">
+                  <i data-lucide="award" class="w-5 h-5 text-navy-600 group-hover:text-teal-accent transition-colors"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy-900 text-base mb-2">Military Honor & Discipline</h3>
+                <p class="text-xs text-navy-600 leading-relaxed">Formed through 20 years of decorated submarine service. Highly reliable, safe, and decisive leadership under critical situations.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Timeline Section -->
+      <section id="experience" class="py-24 bg-white relative overflow-hidden">
+        
+        <!-- Subtle Wave border -->
+        <div class="absolute top-0 left-0 w-full rotate-180 overflow-hidden leading-[0]">
+          <svg class="relative block w-full h-[30px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,11.23V0Z" class="fill-navy-50"></path>
+          </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <!-- Section Title -->
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center justify-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4 text-teal-accent"></i>
+              Milestones
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-navy-900">
+              Professional Timeline
+            </h2>
+            <p class="text-navy-500 max-w-2xl mx-auto text-sm sm:text-base">
+              From leading critical national security installations under high-pressure ocean depths to delivering state-of-the-art corporate marine automation solutions.
+            </p>
+          </div>
+
+          <!-- Timeline core -->
+          <div class="relative border-l-2 border-navy-100 pl-4 sm:pl-8 ml-2 sm:ml-6 space-y-12">
+            
+            <!-- Job 1 -->
+            <div class="relative group">
+              <div class="absolute -left-[25px] sm:-left-[41px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-teal-accent flex items-center justify-center text-teal-accent group-hover:scale-110 transition-transform shadow-[0_0_8px_rgba(0,180,216,0.3)]">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="p-6 sm:p-8 rounded-2xl bg-navy-50/50 border border-navy-100 hover:border-teal-accent/20 hover:bg-navy-50/80 transition-all shadow-sm hover:shadow-md">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5 border-b border-navy-100/60 pb-4">
+                  <div>
+                    <span class="text-xs font-mono font-bold text-navy-500 uppercase tracking-wider block">Siemens Energy</span>
+                    <h3 class="text-xl sm:text-2xl font-display font-extrabold text-navy-900 mt-1">Manager - Project Management</h3>
+                  </div>
+                  <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 text-xs font-mono text-navy-600 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-accent"></i>
+                      <span class="font-semibold text-navy-900">March 2025 - Present</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-navy-400"></i>
+                      <span>Mumbai, India</span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Lead site management for submarine refit & upgrade projects at MDL (MRLC).</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Manage engineering project execution, including planning, coordination, and delivery.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Oversee customer service operations for Siemens-supplied equipment and spares.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Conduct final inspections and quality checks prior to dispatch.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Prepare commercial proposals & price calculations during bidding phases.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Led end-to-end monitoring, control, and engineering activities for NGOPV switchboards and APMS systems, from manufacturing stage to final delivery, ensuring successful CQAE inspections and FAT execution with Navy representatives.</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-navy-100/40">
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">MRLC Submarines</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">NGOPV Switchboards</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">APMS Systems</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">CQAE / FAT Inspections</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="relative group">
+              <div class="absolute -left-[25px] sm:-left-[41px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-teal-accent flex items-center justify-center text-teal-accent group-hover:scale-110 transition-transform shadow-[0_0_8px_rgba(0,180,216,0.3)]">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="p-6 sm:p-8 rounded-2xl bg-navy-50/50 border border-navy-100 hover:border-teal-accent/20 hover:bg-navy-50/80 transition-all shadow-sm hover:shadow-md">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5 border-b border-navy-100/60 pb-4">
+                  <div>
+                    <span class="text-xs font-mono font-bold text-navy-500 uppercase tracking-wider block">Siemens</span>
+                    <h3 class="text-xl sm:text-2xl font-display font-extrabold text-navy-900 mt-1">Manager</h3>
+                  </div>
+                  <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 text-xs font-mono text-navy-600 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-accent"></i>
+                      <span class="font-semibold text-navy-900">August 2024 - March 2025</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-navy-400"></i>
+                      <span>Mumbai MMR, India</span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Managed site operations for submarine engineering and refit projects.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Supervised daily site activities, team allocation, and resource planning.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Coordinated with Indian Navy, MDL, and OEMs to optimize delivery pipelines.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Ensured absolute adherence to quality, marine safety, and defense standards.</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-navy-100/40">
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">Refit Projects</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">MDL site management</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">Indian Navy Coordination</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="relative group">
+              <div class="absolute -left-[25px] sm:-left-[41px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-teal-accent flex items-center justify-center text-teal-accent group-hover:scale-110 transition-transform shadow-[0_0_8px_rgba(0,180,216,0.3)]">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="p-6 sm:p-8 rounded-2xl bg-navy-50/50 border border-navy-100 hover:border-teal-accent/20 hover:bg-navy-50/80 transition-all shadow-sm hover:shadow-md">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5 border-b border-navy-100/60 pb-4">
+                  <div>
+                    <span class="text-xs font-mono font-bold text-navy-500 uppercase tracking-wider block">Yeoman Marine Services Pvt Ltd</span>
+                    <h3 class="text-xl sm:text-2xl font-display font-extrabold text-navy-900 mt-1">Project Manager</h3>
+                  </div>
+                  <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 text-xs font-mono text-navy-600 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-accent"></i>
+                      <span class="font-semibold text-navy-900">January 2022 - August 2024</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-navy-400"></i>
+                      <span>Mumbai, India</span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Led IPMS (Integrated Platform Management System) lifecycle support and maintenance projects for P75 submarines at MDL site.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Acted as Project Manager at MDL site, ensuring timely and precise project execution.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Coordinated extensively with Indian Navy personnel, OEMs, and internal engineering teams.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Managed project planning, scheduling, budget optimization, and technical execution.</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-navy-100/40">
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">IPMS Lifecycle Support</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">P75 Submarines</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">OEM Coordination</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 4 -->
+            <div class="relative group">
+              <div class="absolute -left-[25px] sm:-left-[41px] top-1.5 w-8 h-8 rounded-full bg-navy-950 border-2 border-teal-accent flex items-center justify-center text-teal-accent group-hover:scale-110 transition-transform shadow-[0_0_8px_rgba(0,180,216,0.3)]">
+                <i data-lucide="ship" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="p-6 sm:p-8 rounded-2xl bg-navy-50/50 border border-navy-100 hover:border-teal-accent/20 hover:bg-navy-50/80 transition-all shadow-sm hover:shadow-md">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5 border-b border-navy-100/60 pb-4">
+                  <div>
+                    <span class="text-xs font-mono font-bold text-navy-500 uppercase tracking-wider block">Indian Navy</span>
+                    <h3 class="text-xl sm:text-2xl font-display font-extrabold text-navy-900 mt-1">Submariner (Electrical Specialization)</h3>
+                  </div>
+                  <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 text-xs font-mono text-navy-600 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-accent"></i>
+                      <span class="font-semibold text-navy-900">August 2001 - July 2021</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-navy-100 px-3 py-1 rounded-md shadow-xxs">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-navy-400"></i>
+                      <span>India & International</span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Dedicated 20 years of honorable naval service, operating and maintaining advanced Platform Management Systems & Weapon Systems.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Participated in multiple deep-sea submarine operational missions under high-pressure conditions.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Selected as a core Commissioning Crew Member for the state-of-the-art P75 Scorpene-class submarines.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Completed rigorous OEM-level training in France (DCNS/Naval Group) for specialized submarine platform control and electrical automation systems.</span>
+                  </li>
+                  <li class="flex items-start gap-3 text-sm text-navy-700 leading-relaxed">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-teal-accent mt-1 shrink-0"></i>
+                    <span>Served on-board multiple diesel-electric submarine classes with stellar safety and operational records under extreme pressure conditions.</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-navy-100/40">
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">Submariner</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">P75 Commissioning Crew</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">OEM Training (France)</span>
+                  <span class="accent-pill px-2.5 py-1 text-xxs font-mono font-bold rounded-md uppercase tracking-tight">Deep-Sea Missions</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Marine Systems & Core Skills Section -->
+      <section id="submarine-systems" class="py-24 bg-navy-50 relative overflow-hidden">
+        <div class="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-navy-100/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-72 h-72 rounded-full bg-teal-accent/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <!-- Section Header -->
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center justify-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-teal-accent"></i>
+              Specialized Systems Architecture
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-navy-900">
+              Submarine & Marine Systems Expertise
+            </h2>
+            <p class="text-navy-500 max-w-2xl mx-auto text-sm sm:text-base">
+              Click on the major systems below to explore the high-level functional specifications, commissioning details, and standards managed by Deepak.
+            </p>
+          </div>
+
+          <!-- Interactive Systems Explorer -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-20">
+            
+            <!-- Sidebar controls (Col span 4) -->
+            <div class="lg:col-span-4 flex flex-col gap-3 justify-center">
+              
+              <!-- Tab 1 -->
+              <button
+                id="tab-ipms"
+                onclick="switchSystem('ipms')"
+                class="sys-tab w-full text-left p-5 rounded-xl border transition-all flex items-center gap-4 focus:outline-none cursor-pointer bg-navy-900 border-navy-800 text-white shadow-md shadow-navy-950/20"
+              >
+                <div class="sys-tab-icon-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border bg-navy-850 border-teal-accent/40 text-teal-accent">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 overflow-hidden">
+                  <span class="block font-semibold text-sm truncate leading-tight">Integrated Platform Management (IPMS)</span>
+                  <span class="sys-tab-badge inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/15 text-teal-accent">Managed</span>
+                </div>
+                <i data-lucide="arrow-right" class="sys-tab-arrow w-4 h-4 shrink-0 transition-transform duration-300 text-teal-accent translate-x-1"></i>
+              </button>
+
+              <!-- Tab 2 -->
+              <button
+                id="tab-apms"
+                onclick="switchSystem('apms')"
+                class="sys-tab w-full text-left p-5 rounded-xl border transition-all flex items-center gap-4 focus:outline-none cursor-pointer bg-white border-navy-100 text-navy-800 hover:border-navy-300 hover:bg-navy-50"
+              >
+                <div class="sys-tab-icon-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border bg-navy-50 border-navy-100 text-navy-600">
+                  <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 overflow-hidden">
+                  <span class="block font-semibold text-sm truncate leading-tight">APMS & MV/LV Switchboard Systems</span>
+                  <span class="sys-tab-badge inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-navy-100 text-navy-600">Refitted</span>
+                </div>
+                <i data-lucide="arrow-right" class="sys-tab-arrow w-4 h-4 shrink-0 transition-transform duration-300 text-navy-300"></i>
+              </button>
+
+              <!-- Tab 3 -->
+              <button
+                id="tab-p75"
+                onclick="switchSystem('p75')"
+                class="sys-tab w-full text-left p-5 rounded-xl border transition-all flex items-center gap-4 focus:outline-none cursor-pointer bg-white border-navy-100 text-navy-800 hover:border-navy-300 hover:bg-navy-50"
+              >
+                <div class="sys-tab-icon-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border bg-navy-50 border-navy-100 text-navy-600">
+                  <i data-lucide="anchor" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 overflow-hidden">
+                  <span class="block font-semibold text-sm truncate leading-tight">P75 Submarine Commissioning</span>
+                  <span class="sys-tab-badge inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-navy-100 text-navy-600">Commissioned</span>
+                </div>
+                <i data-lucide="arrow-right" class="sys-tab-arrow w-4 h-4 shrink-0 transition-transform duration-300 text-navy-300"></i>
+              </button>
+
+            </div>
+
+            <!-- Active Display Panel (Col span 8) -->
+            <div class="lg:col-span-8">
+              <div class="h-full p-6 sm:p-8 rounded-2xl bg-white border border-navy-100 shadow-sm flex flex-col justify-between min-h-[400px]">
+                <div>
+                  <div class="flex items-center justify-between border-b border-navy-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                      <div class="w-12 h-12 bg-navy-900 text-teal-accent border border-teal-accent/20 rounded-xl flex items-center justify-center">
+                        <i data-lucide="cpu" id="active-sys-icon" class="w-6 h-6 animate-pulse"></i>
+                      </div>
+                      <div>
+                        <span class="text-xxs font-mono text-navy-400 uppercase tracking-widest">Active System Blueprint</span>
+                        <h3 id="active-sys-title" class="text-lg sm:text-xl font-display font-extrabold text-navy-900 mt-0.5">Integrated Platform Management System (IPMS)</h3>
+                      </div>
+                    </div>
+                    <span id="active-sys-status" class="hidden sm:inline-block bg-teal-accent/10 border border-teal-accent/30 text-teal-accent text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full">Managed</span>
+                  </div>
+
+                  <p id="active-sys-desc" class="text-navy-700 leading-relaxed text-sm sm:text-base mb-6">
+                    Real-time automated control and monitoring system for the submarine's propulsion, electrical power plant, auxiliary machinery, steering, damage control, and ventilation.
+                  </p>
+
+                  <div class="space-y-4">
+                    <h4 class="text-xs font-mono uppercase tracking-widest text-navy-500 font-bold">Key Technical Engagements:</h4>
+                    <div id="active-sys-specs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <!-- Dynamically replaced specs -->
+                      <div class="flex items-center gap-3 p-3 rounded-lg bg-navy-50 border border-navy-100 text-xs sm:text-sm text-navy-800">
+                        <div class="w-5 h-5 rounded-full bg-teal-accent/15 border border-teal-accent/25 flex items-center justify-center shrink-0">
+                          <i data-lucide="check" class="w-3 h-3 text-teal-accent"></i>
+                        </div>
+                        <span class="font-medium">P75 Submarine class integration</span>
+                      </div>
+                      <div class="flex items-center gap-3 p-3 rounded-lg bg-navy-50 border border-navy-100 text-xs sm:text-sm text-navy-800">
+                        <div class="w-5 h-5 rounded-full bg-teal-accent/15 border border-teal-accent/25 flex items-center justify-center shrink-0">
+                          <i data-lucide="check" class="w-3 h-3 text-teal-accent"></i>
+                        </div>
+                        <span class="font-medium">Lifecycle support and hardware-in-the-loop maintenance</span>
+                      </div>
+                      <div class="flex items-center gap-3 p-3 rounded-lg bg-navy-50 border border-navy-100 text-xs sm:text-sm text-navy-800">
+                        <div class="w-5 h-5 rounded-full bg-teal-accent/15 border border-teal-accent/25 flex items-center justify-center shrink-0">
+                          <i data-lucide="check" class="w-3 h-3 text-teal-accent"></i>
+                        </div>
+                        <span class="font-medium">OEM coordination and diagnostics</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dashboard bottom details -->
+                <div class="mt-8 pt-4 border-t border-navy-100/60 flex flex-wrap items-center justify-between gap-4 text-xxs font-mono text-navy-400">
+                  <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span> SYSTEM OPERATIONAL
+                    </span>
+                    <span class="hidden sm:inline">SAFETY COMPLIANT: ISO 9001</span>
+                    <span class="hidden sm:inline">MDL SITE MDL-MRLC</span>
+                  </div>
+                  <span class="text-teal-accent font-semibold">SIEMENS ENERGY / NAVY STD</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Core Skills & Languages -->
+          <div id="skills" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-8">
+            
+            <!-- Skills matrix (Col span 7) -->
+            <div class="lg:col-span-7 space-y-8">
+              <div class="space-y-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center gap-1.5">
+                  <i data-lucide="star" class="w-3.5 h-3.5 text-teal-accent fill-teal-accent"></i>
+                  Expertise Matrix
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">Professional & Technical Skills</h2>
+              </div>
+
+              <div class="space-y-6">
+                <!-- Group 1 -->
+                <div class="space-y-4 p-5 sm:p-6 bg-white border border-navy-100 rounded-2xl shadow-xxs">
+                  <h3 class="text-xs font-mono uppercase tracking-widest text-navy-500 font-bold border-b border-navy-50 pb-2">Core Competencies</h3>
+                  <div class="space-y-4">
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="folder-git" class="w-4 h-4 text-navy-500"></i>
+                          <span>Project Management</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">95%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 95%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="settings" class="w-4 h-4 text-navy-500"></i>
+                          <span>Operations Management</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">92%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 92%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="map-pin" class="w-4 h-4 text-navy-500"></i>
+                          <span>Site Management & Execution</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">94%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 94%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="award" class="w-4 h-4 text-navy-500"></i>
+                          <span>Strategic Leadership</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">96%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 96%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Group 2 -->
+                <div class="space-y-4 p-5 sm:p-6 bg-white border border-navy-100 rounded-2xl shadow-xxs">
+                  <h3 class="text-xs font-mono uppercase tracking-widest text-navy-500 font-bold border-b border-navy-50 pb-2">Technical Systems</h3>
+                  <div class="space-y-4">
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="cpu" class="w-4 h-4 text-navy-500"></i>
+                          <span>IPMS (Integrated Platform Management)</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">95%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 95%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="activity" class="w-4 h-4 text-navy-500"></i>
+                          <span>APMS & Power Management</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">92%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 92%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="zap" class="w-4 h-4 text-navy-500"></i>
+                          <span>LV/MV/HV Switchgear</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">94%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 94%;"></div>
+                      </div>
+                    </div>
+                    <!-- Skill -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-semibold text-navy-800">
+                          <i data-lucide="shield-alert" class="w-4 h-4 text-navy-500"></i>
+                          <span>CQAE Quality Inspections & FAT</span>
+                        </div>
+                        <span class="font-mono text-teal-glow font-bold">92%</span>
+                      </div>
+                      <div class="h-2 w-full bg-navy-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-teal-accent rounded-full transition-all duration-1000" style="width: 92%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Honors, Medals & Languages (Col span 5) -->
+            <div class="lg:col-span-5 space-y-8">
+              
+              <!-- Cabinet -->
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-teal-accent"></i>
+                    National Medals cabinet
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-display font-extrabold text-navy-900">Naval Honors & Commendations</h3>
+                </div>
+
+                <!-- List of honors -->
+                <div class="space-y-3.5">
+                  <!-- Medal 1 -->
+                  <div class="p-4 rounded-xl border flex gap-3.5 items-start bg-navy-900 border-navy-850 text-white shadow-sm">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border bg-navy-850 border-teal-accent/30 text-teal-accent">
+                      <i data-lucide="star" class="w-4 h-4 fill-teal-accent text-teal-accent"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-display font-bold text-sm leading-tight text-white">Chief of Naval Staff Commendation</h4>
+                      <p class="text-xxs leading-relaxed text-navy-300 mt-1">Awarded for exceptional service, devotion to duty, and outstanding technical contributions to the Indian Navy Submarine Arm.</p>
+                    </div>
+                  </div>
+
+                  <!-- Medal 2 -->
+                  <div class="p-4 rounded-xl border flex gap-3.5 items-start bg-navy-900 border-navy-850 text-white shadow-sm">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border bg-navy-850 border-teal-accent/30 text-teal-accent">
+                      <i data-lucide="star" class="w-4 h-4 fill-teal-accent text-teal-accent"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-display font-bold text-sm leading-tight text-white">C-IN-C (West) Commendation</h4>
+                      <p class="text-xxs leading-relaxed text-navy-300 mt-1">Flag Officer Commanding-in-Chief Commendation for excellence in operational site leadership, maintenance operations, and technical excellence.</p>
+                    </div>
+                  </div>
+
+                  <!-- Medal 3 -->
+                  <div class="p-4 rounded-xl border flex gap-3.5 items-start bg-white border-navy-100 text-navy-800">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border bg-navy-50 border-navy-100 text-navy-600">
+                      <i data-lucide="award" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-display font-bold text-sm leading-tight">09 Years Sea Service Medal</h4>
+                      <p class="text-xxs leading-relaxed text-navy-500 mt-1">Recognizing nearly a decade of active, high-pressure duty in deep-sea submarine missions and operational deployments.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Languages Card -->
+              <div class="p-5 sm:p-6 bg-white border border-navy-100 rounded-2xl space-y-4 shadow-xxs">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-navy-500 font-bold flex items-center gap-2">
+                  <i data-lucide="globe" class="w-4 h-4 text-teal-accent"></i>
+                  Languages & Communication
+                </h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded-xl bg-navy-50 border border-navy-100/60">
+                    <span class="block text-xs font-mono text-navy-400">HINDI</span>
+                    <span class="block font-bold text-navy-900 text-sm mt-0.5">Full Professional</span>
+                    <div class="flex gap-1 mt-2">
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-navy-50 border border-navy-100/60">
+                    <span class="block text-xs font-mono text-navy-400">ENGLISH</span>
+                    <span class="block font-bold text-navy-900 text-sm mt-0.5">Full Professional</span>
+                    <div class="flex gap-1 mt-2">
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                      <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Education & Certifications Section -->
+      <section id="certifications" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-navy-50 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <!-- Section Header -->
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-navy-500 flex items-center justify-center gap-2">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-accent"></i>
+              Credentials
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-navy-900">Education & Certifications</h2>
+            <p class="text-navy-500 max-w-2xl mx-auto text-sm sm:text-base">
+              Reflecting a lifelong dedication to professional growth, modern AI/Copilot competencies, and solid military-grade technical education.
+            </p>
+          </div>
+
+          <!-- Dual grid layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Academic Left (Col span 6) -->
+            <div class="lg:col-span-6 space-y-8">
+              <div class="flex items-center gap-3 border-b border-navy-100 pb-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-teal-accent flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-navy-900 uppercase tracking-tight">Academic & Military Education</h3>
+              </div>
+
+              <!-- Timeline of education -->
+              <div class="relative border-l-2 border-navy-100 pl-6 ml-3 space-y-8">
+                
+                <!-- School 1 -->
+                <div class="relative group">
+                  <div class="absolute -left-[31px] top-1.5 w-4.5 h-4.5 rounded-full bg-white border-2 border-navy-800 flex items-center justify-center group-hover:border-teal-accent transition-colors"></div>
+                  <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-teal-accent bg-navy-950 px-2 py-0.5 rounded uppercase">2008 - 2011</span>
+                    <h4 class="text-base sm:text-lg font-display font-bold text-navy-900 leading-snug">Bachelor's degree, Electrical and Electronics Engineering</h4>
+                    <p class="text-xs sm:text-sm text-navy-600 font-semibold flex items-center gap-1.5">Cochin University of Science and Technology</p>
+                    <p class="text-xs text-navy-500 leading-relaxed mt-2 pt-2 border-t border-navy-50">Focus on advanced power engineering, electrical machinery, control systems, and automated marine drives.</p>
+                  </div>
+                </div>
+
+                <!-- School 2 -->
+                <div class="relative group">
+                  <div class="absolute -left-[31px] top-1.5 w-4.5 h-4.5 rounded-full bg-white border-2 border-navy-800 flex items-center justify-center group-hover:border-teal-accent transition-colors"></div>
+                  <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-teal-accent bg-navy-950 px-2 py-0.5 rounded uppercase">2005 - 2008</span>
+                    <h4 class="text-base sm:text-lg font-display font-bold text-navy-900 leading-snug">Diploma in Electrical Engineering</h4>
+                    <p class="text-xs sm:text-sm text-navy-600 font-semibold flex items-center gap-1.5">
+                      <i data-lucide="shield-check" class="w-4 h-4 text-navy-800 fill-navy-100"></i>
+                      INS Valsura (Premier Naval Technical School)
+                    </p>
+                    <p class="text-xs text-navy-500 leading-relaxed mt-2 pt-2 border-t border-navy-50">Extensive hands-on training in shipborne power generation, weapon electronics, instrumentation, and control loops.</p>
+                  </div>
+                </div>
+
+                <!-- School 3 -->
+                <div class="relative group">
+                  <div class="absolute -left-[31px] top-1.5 w-4.5 h-4.5 rounded-full bg-white border-2 border-navy-800 flex items-center justify-center group-hover:border-teal-accent transition-colors"></div>
+                  <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-teal-accent bg-navy-950 px-2 py-0.5 rounded uppercase">2021</span>
+                    <h4 class="text-base sm:text-lg font-display font-bold text-navy-900 leading-snug">Graduation Certificate in HRM & Personnel Administration</h4>
+                    <p class="text-xs sm:text-sm text-navy-600 font-semibold flex items-center gap-1.5">Indian Navy</p>
+                    <p class="text-xs text-navy-500 leading-relaxed mt-2 pt-2 border-t border-navy-50">Focus on human resource planning, personnel operations, team-building under crisis, and standard defense administration.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Certifications Right (Col span 6) -->
+            <div class="lg:col-span-6 space-y-8">
+              <div class="flex items-center gap-3 border-b border-navy-100 pb-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-teal-accent flex items-center justify-center">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-navy-900 uppercase tracking-tight">Professional Certifications</h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- Cert 1 -->
+                <div class="p-5 rounded-xl border flex flex-col justify-between transition-all hover:-translate-y-1 bg-navy-900 border-navy-850 text-white shadow-sm hover:border-teal-accent/30">
+                  <div>
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center border mb-4 bg-navy-850 border-teal-accent/35 text-teal-accent">
+                      <i data-lucide="brain" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm leading-snug">Google AI Professional Certificate</h4>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-navy-100/10 flex items-center justify-between text-[10px] font-mono text-navy-300">
+                    <span>ISSUER: Google</span>
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-accent"></i>
+                  </div>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="p-5 rounded-xl border flex flex-col justify-between transition-all hover:-translate-y-1 bg-navy-900 border-navy-850 text-white shadow-sm hover:border-teal-accent/30">
+                  <div>
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center border mb-4 bg-navy-850 border-teal-accent/35 text-teal-accent">
+                      <i data-lucide="compass" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm leading-snug">Microsoft 365 Copilot Essentials Certificate</h4>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-navy-100/10 flex items-center justify-between text-[10px] font-mono text-navy-300">
+                    <span>ISSUER: Microsoft</span>
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-accent"></i>
+                  </div>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="p-5 rounded-xl border flex flex-col justify-between transition-all hover:-translate-y-1 bg-navy-50/50 border-navy-100 text-navy-800 hover:border-navy-200 hover:bg-navy-50">
+                  <div>
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center border mb-4 bg-white border-navy-100 text-navy-600">
+                      <i data-lucide="briefcase" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm leading-snug">Google Project Management Certificate</h4>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-navy-100/10 flex items-center justify-between text-[10px] font-mono text-navy-500">
+                    <span>ISSUER: Google</span>
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-accent"></i>
+                  </div>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="p-5 rounded-xl border flex flex-col justify-between transition-all hover:-translate-y-1 bg-navy-50/50 border-navy-100 text-navy-800 hover:border-navy-200 hover:bg-navy-50">
+                  <div>
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center border mb-4 bg-white border-navy-100 text-navy-600">
+                      <i data-lucide="calendar" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm leading-snug">Project Planning: Putting It All Together</h4>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-navy-100/10 flex items-center justify-between text-[10px] font-mono text-navy-500">
+                    <span>ISSUER: Google</span>
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-accent"></i>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Liaison Contact Section -->
+      <section id="contact" class="py-24 bg-navy-950 text-white relative overflow-hidden bg-grid-pattern">
+        <div class="absolute top-1/2 left-1/4 w-96 h-96 rounded-full bg-teal-accent/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-navy-800/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <!-- Section Header -->
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-accent flex items-center justify-center gap-2">
+              <i data-lucide="anchor" class="w-4 h-4 text-teal-accent"></i>
+              Liaison
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">Initiate Contact</h2>
+            <p class="text-navy-300 max-w-2xl mx-auto text-sm sm:text-base">
+              Reach out for marine projects consultation, senior bidding planning, submarine refits oversight, or leadership engagements.
+            </p>
+          </div>
+
+          <!-- Contact details + Form -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            
+            <!-- Contact info (Col span 5) -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+              <div class="space-y-6">
+                <h3 class="text-xl font-display font-bold border-b border-navy-800 pb-3 text-teal-accent">Command Coordinates</h3>
+                
+                <div class="space-y-4">
+                  <!-- Base -->
+                  <div class="flex gap-4 p-4 rounded-xl bg-navy-900/60 border border-navy-800/80 hover:border-teal-accent/20 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-navy-800/80 flex items-center justify-center text-teal-accent shrink-0 border border-navy-700">
+                      <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-mono text-navy-400">CURRENT BASE</span>
+                      <span class="block font-semibold text-sm mt-0.5">Mumbai, India</span>
+                      <span class="block text-xxs text-navy-400 mt-0.5">Mazagon Dock Shipbuilders (MDL) Area</span>
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <a href="mailto:deepakkumar1115@gmail.com" class="flex gap-4 p-4 rounded-xl bg-navy-900/60 border border-navy-800/80 hover:border-teal-accent/20 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-navy-800/80 flex items-center justify-center text-teal-accent shrink-0 border border-navy-700 group-hover:bg-teal-accent group-hover:text-navy-950 transition-colors">
+                      <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-mono text-navy-400">SECURE EMAIL</span>
+                      <span class="block font-semibold text-sm mt-0.5 group-hover:text-teal-accent transition-colors">deepakkumar1115@gmail.com</span>
+                      <span class="block text-xxs text-navy-400 mt-0.5">Checked Daily</span>
+                    </div>
+                  </a>
+
+                  <!-- Phone -->
+                  <a href="tel:7678065067" class="flex gap-4 p-4 rounded-xl bg-navy-900/60 border border-navy-800/80 hover:border-teal-accent/20 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-navy-800/80 flex items-center justify-center text-teal-accent shrink-0 border border-navy-700 group-hover:bg-teal-accent group-hover:text-navy-950 transition-colors">
+                      <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-mono text-navy-400">TELEPHONE / MOBILE</span>
+                      <span class="block font-semibold text-sm mt-0.5 group-hover:text-teal-accent transition-colors">+91 7678065067</span>
+                      <span class="block text-xxs text-navy-400 mt-0.5">Mumbai Telecom Circle</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Networks -->
+              <div class="space-y-4 pt-4 border-t border-navy-800/50">
+                <span class="block text-xs font-mono text-navy-400">PROFESSIONAL NETWORKS</span>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://www.linkedin.com/in/deepak-kumar-marine" target="_blank" class="flex items-center gap-2 px-4 py-2 text-xs font-mono border border-navy-800 bg-navy-900/40 hover:bg-navy-900 hover:border-teal-accent/40 rounded-lg transition-colors text-navy-200 hover:text-white">
+                    <i data-lucide="linkedin" class="w-4 h-4 text-teal-accent"></i>
+                    <span>LinkedIn Profile</span>
+                  </a>
+                  <a href="https://deepakkumar1115.github.io/Secure-Vault/" target="_blank" class="flex items-center gap-2 px-4 py-2 text-xs font-mono border border-navy-800 bg-navy-900/40 hover:bg-navy-900 hover:border-teal-accent/40 rounded-lg transition-colors text-navy-200 hover:text-white">
+                    <i data-lucide="github" class="w-4 h-4 text-teal-accent"></i>
+                    <span>Secure-Vault GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form (Col span 7) -->
+            <div class="lg:col-span-7">
+              <div class="p-6 sm:p-8 rounded-2xl bg-navy-900/40 border border-navy-800/80 backdrop-blur-sm shadow-xl space-y-6">
+                <h3 class="text-xl font-display font-bold text-white border-b border-navy-800/60 pb-3 flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4 text-teal-accent"></i>
+                  Transmission Channel
+                </h3>
+
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                      <label class="text-xs font-mono text-navy-300">Your Name *</label>
+                      <input id="form-name" type="text" required placeholder="e.g. Commander J. Sharma" class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-navy-800 text-white placeholder-navy-500 text-sm focus:border-teal-accent focus:outline-none transition-colors" />
+                    </div>
+                    <div class="space-y-1.5">
+                      <label class="text-xs font-mono text-navy-300">Your Email *</label>
+                      <input id="form-email" type="email" required placeholder="e.g. j.sharma@drdo.gov.in" class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-navy-800 text-white placeholder-navy-500 text-sm focus:border-teal-accent focus:outline-none transition-colors" />
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-mono text-navy-300">Subject / Project Referrals</label>
+                    <input id="form-subject" type="text" placeholder="e.g. MDL MRLC Submarine Spares RFQ" class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-navy-800 text-white placeholder-navy-500 text-sm focus:border-teal-accent focus:outline-none transition-colors" />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-mono text-navy-300">Message / Communications *</label>
+                    <textarea id="form-message" required rows="4" placeholder="State technical, site, or project requests in full detail..." class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-navy-800 text-white placeholder-navy-500 text-sm focus:border-teal-accent focus:outline-none transition-colors resize-none"></textarea>
+                  </div>
+
+                  <!-- Submit Status Feedback (Success) -->
+                  <div id="form-success" class="hidden p-3.5 rounded-lg bg-teal-accent/10 border border-teal-accent/30 text-xs text-teal-accent flex items-start gap-2.5">
+                    <i data-lucide="check-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <div>
+                      <span class="font-semibold block">Message Transmitted Successfully!</span>
+                      <span>Deepak has received your packet and will establish secure communication shortly.</span>
+                    </div>
+                  </div>
+
+                  <!-- Submit Status Feedback (Error) -->
+                  <div id="form-error" class="hidden p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-400 flex items-start gap-2.5">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <div>
+                      <span class="font-semibold block">Incomplete Fields</span>
+                      <span>Please ensure all required fields marked with an asterisk (*) are complete.</span>
+                    </div>
+                  </div>
+
+                  <button id="form-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-teal-accent hover:bg-teal-accent/90 disabled:bg-navy-800 text-navy-950 disabled:text-navy-500 font-bold rounded-lg transition-all text-sm shadow-md cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Transmit Message</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer bottom details -->
+          <div class="mt-20 pt-8 border-t border-navy-850 flex flex-col md:flex-row items-center justify-between text-navy-400 text-xs font-mono gap-4">
+            <p>© 2026 Deepak Kumar. Ex-Indian Navy. All defense protocols and proprietary commercial data appropriately handled.</p>
+            <div class="flex gap-4 text-xxs">
+              <span class="hover:text-teal-accent cursor-pointer">Security Cleared</span>
+              <span>•</span>
+              <span class="hover:text-teal-accent cursor-pointer">MIL-STD Comms</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Resume Printer Modal Overlay -->
+    <div id="print-sheet-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md overflow-y-auto py-10 px-4 sm:px-6 flex flex-col items-center">
+      
+      <!-- Control actions (hidden in print) -->
+      <div class="print:hidden max-w-4xl w-full flex items-center justify-between gap-4 mb-6 bg-navy-900 p-4 rounded-xl border border-navy-800 text-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="printer" class="w-5 h-5 text-teal-accent"></i>
+          <div>
+            <h3 class="font-bold text-sm">Print-Friendly Document</h3>
+            <p class="text-xs text-navy-400 leading-none mt-0.5">Optimized layout for A4/Letter printing and PDF export.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="flex items-center gap-1.5 px-4 py-2 bg-teal-accent hover:bg-teal-accent/90 text-navy-950 font-bold rounded-lg text-xs transition-all cursor-pointer shadow-md">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button id="close-print-sheet" class="flex items-center gap-1.5 px-3 py-2 bg-navy-800 hover:bg-navy-750 text-white border border-navy-700 rounded-lg text-xs transition-all cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            <span>Close Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Area -->
+      <div class="bg-white text-navy-900 p-8 sm:p-12 rounded-lg shadow-2xl max-w-4xl w-full border border-navy-100 print:border-none print:shadow-none print:p-0 print:my-0 leading-tight font-sans text-xs">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 border-b-2 border-navy-900 pb-5 mb-5">
+          <div class="space-y-1">
+            <h1 class="text-3xl font-extrabold text-navy-900 uppercase tracking-tight">Deepak Kumar</h1>
+            <p class="text-sm font-bold text-navy-700 font-mono">Manager | Marine & Submarine Systems Project Manager</p>
+            <p class="text-[10px] font-semibold text-navy-500 uppercase tracking-wide">Ex-Indian Navy Commissioning Submariner (20 Years Decorated Service)</p>
+          </div>
+          <div class="flex flex-col gap-1 text-right text-navy-600 sm:items-end text-[10px]">
+            <div class="flex items-center gap-1.5 justify-end">
+              <span>Mumbai, India</span>
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-navy-800 shrink-0"></i>
+            </div>
+            <div class="flex items-center gap-1.5 justify-end">
+              <span>deepakkumar1115@gmail.com</span>
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-navy-800 shrink-0"></i>
+            </div>
+            <div class="flex items-center gap-1.5 justify-end">
+              <span>+91 7678065067</span>
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-navy-800 shrink-0"></i>
+            </div>
+            <div class="flex items-center gap-1.5 justify-end">
+              <span>linkedin.com/in/deepak-kumar-marine</span>
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 text-navy-800 shrink-0"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mb-5">
+          <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-2">Executive Summary</h2>
+          <p class="text-[10px] sm:text-xs text-navy-800 leading-relaxed text-justify">
+            From serving 20 years in the Indian Navy to leading complex marine engineering projects at Siemens Energy, my career has been defined by precision, resilience, and technical excellence. I specialize in submarine and shipborne systems, marine project execution, and site operations, with hands-on expertise in IPMS, switchgear (LV/MV/HV), transformers, motors, and control systems. Currently, as a Manager (Marine Specialist) at Siemens Energy, I oversee site operations for critical submarine refit and upgrade projects at MDL (MRLC). My role spans technical coordination, customer service management, inspections, bidding support, and cross-functional stakeholder engagement involving OEMs, shipyards, and defense teams.
+          </p>
+        </div>
+
+        <!-- Columns Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Experience left -->
+          <div class="md:col-span-8 space-y-5">
+            <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-3">Professional Experience</h2>
+            
+            <div class="space-y-4">
+              <!-- Siemens Energy -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-extrabold text-[11px] text-navy-950">Manager - Project Management</h3>
+                    <span class="font-bold text-navy-700 text-xxs">Siemens Energy</span>
+                  </div>
+                  <div class="text-right text-[10px] text-navy-600 font-mono">
+                    <div>March 2025 - Present</div>
+                    <div>Mumbai, India</div>
+                  </div>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-[10px] text-navy-800 mt-1 leading-relaxed">
+                  <li>Lead site management for submarine refit & upgrade projects at MDL (MRLC).</li>
+                  <li>Manage engineering project execution, coordination, and delivery pipelines.</li>
+                  <li>Oversee customer service operations, commercial proposals, and bidding calculations.</li>
+                  <li>Led NGOPV switchboards and APMS projects from manufacture to successful FAT execution and CQAE quality checks.</li>
+                </ul>
+              </div>
+
+              <!-- Siemens -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-extrabold text-[11px] text-navy-950">Manager</h3>
+                    <span class="font-bold text-navy-700 text-xxs">Siemens</span>
+                  </div>
+                  <div class="text-right text-[10px] text-navy-600 font-mono">
+                    <div>August 2024 - March 2025</div>
+                    <div>Mumbai, India</div>
+                  </div>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-[10px] text-navy-800 mt-1 leading-relaxed">
+                  <li>Supervised site operations, resource allocations, and OEM coordination.</li>
+                  <li>Ensured adherence to quality protocols and safety parameters on-site.</li>
+                </ul>
+              </div>
+
+              <!-- Yeoman -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-extrabold text-[11px] text-navy-950">Project Manager</h3>
+                    <span class="font-bold text-navy-700 text-xxs">Yeoman Marine Services Pvt Ltd</span>
+                  </div>
+                  <div class="text-right text-[10px] text-navy-600 font-mono">
+                    <div>January 2022 - August 2024</div>
+                    <div>Mumbai, India</div>
+                  </div>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-[10px] text-navy-800 mt-1 leading-relaxed">
+                  <li>Led IPMS lifecycle support and hardware-in-the-loop maintenance for P75 submarines at MDL site.</li>
+                  <li>Handled coordination with Indian Navy personnel, shipbuilders, and international OEMs.</li>
+                </ul>
+              </div>
+
+              <!-- Navy -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-extrabold text-[11px] text-navy-950">Submariner (Electrical Specialization)</h3>
+                    <span class="font-bold text-navy-700 text-xxs">Indian Navy</span>
+                  </div>
+                  <div class="text-right text-[10px] text-navy-600 font-mono">
+                    <div>August 2001 - July 2021</div>
+                    <div>India</div>
+                  </div>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-[10px] text-navy-800 mt-1 leading-relaxed">
+                  <li>Dedicated 20 years of decorated service, operating and maintaining advanced shipborne systems.</li>
+                  <li>Selected as Commissioning Crew Member for P75 class submarines with training in France.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Side info right -->
+          <div class="md:col-span-4 space-y-5">
+            <!-- Expertise -->
+            <div>
+              <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-2">Core Expertise</h2>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-navy-50 border border-navy-200 text-navy-800 rounded">Project Management</span>
+                <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-navy-50 border border-navy-200 text-navy-800 rounded">IPMS Automation</span>
+                <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-navy-50 border border-navy-200 text-navy-800 rounded">MV/LV Switchgear</span>
+                <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-navy-50 border border-navy-200 text-navy-800 rounded">FAT / CQAE Inspections</span>
+              </div>
+            </div>
+
+            <!-- Honors -->
+            <div>
+              <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-2">Military Awards</h2>
+              <div class="space-y-1.5 text-[9px]">
+                <div>
+                  <span class="font-extrabold text-navy-950 block">• CNS Commendation</span>
+                  <span class="text-navy-600 block pl-2 italic">Devotion to submarine service</span>
+                </div>
+                <div>
+                  <span class="font-extrabold text-navy-950 block">• C-IN-C Commendation</span>
+                  <span class="text-navy-600 block pl-2 italic">Excellence in site operations</span>
+                </div>
+                <div>
+                  <span class="font-extrabold text-navy-950 block">• 09y Sea Service Medal</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div>
+              <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-2">Education</h2>
+              <div class="space-y-2 text-[9px]">
+                <div>
+                  <span class="font-mono text-navy-500 font-bold block">2008 - 2011</span>
+                  <span class="font-extrabold text-navy-950 block leading-tight">B.Tech, Electrical & Electronics</span>
+                  <span class="text-navy-700 block">Cochin University (CUSAT)</span>
+                </div>
+                <div>
+                  <span class="font-mono text-navy-500 font-bold block">2005 - 2008</span>
+                  <span class="font-extrabold text-navy-950 block leading-tight">Diploma, Electrical Engineering</span>
+                  <span class="text-navy-700 block">INS Valsura (Naval School)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications -->
+            <div>
+              <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-2">Certifications</h2>
+              <div class="space-y-1 text-[9px] font-medium">
+                <div>• Google AI Professional</div>
+                <div>• MS Copilot Essentials</div>
+                <div>• Google Project Management</div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div>
+              <h2 class="text-xs uppercase tracking-widest font-extrabold text-navy-950 border-b border-navy-300 pb-1 mb-1">Languages</h2>
+              <span class="text-[10px] text-navy-800 block">
+                <span class="font-bold">Hindi</span> (Full) • <span class="font-bold">English</span> (Full)
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 pt-4 border-t border-navy-300 flex justify-between items-center text-[9px] text-navy-500 font-mono">
+          <span>CLASSIFICATION: UNCLASSIFIED</span>
+          <span>RECORD DATE: 2026</span>
+          <span>SYSTEM GENERATED PORTFOLIO</span>
+        </div>
+
+      </div>
+
+      <!-- Printing instructions -->
+      <div class="print:hidden max-w-4xl w-full text-center text-xs text-navy-300 mt-4 leading-normal">
+        <p>Tip: When printing, make sure to select <span class="text-teal-accent font-semibold">"Save as PDF"</span> or select your printer, and ensure <span class="text-teal-accent font-semibold">"Background Graphics"</span> is enabled under More Settings to include borders and badges cleanly.</p>
+      </div>
+
+    </div>
+
+    <!-- Lucide Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    </script>
+
+    <!-- Interactive JS controllers -->
+    <script>
+      // 1. Navigation scroll indicators & highlight active section
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY > 20;
+        const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scroll-progress');
+        
+        // Toggle transparent vs solid navbar
+        if (scrolled) {
+          navbar.classList.remove('bg-transparent', 'py-5');
+          navbar.classList.add('bg-navy-950/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-navy-800/50', 'py-3');
+        } else {
+          navbar.classList.add('bg-transparent', 'py-5');
+          navbar.classList.remove('bg-navy-950/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-navy-800/50', 'py-3');
+        }
+
+        // Update progress bar
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (totalHeight > 0) {
+          const progress = (window.scrollY / totalHeight) * 100;
+          scrollProgress.style.width = `${progress}%`;
+        }
+
+        // Detect active section on scroll
+        const sections = ['about', 'experience', 'submarine-systems', 'skills', 'certifications', 'contact'];
+        let activeSec = 'about';
+        for (const secId of sections) {
+          const el = document.getElementById(secId);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 140 && rect.bottom >= 140) {
+              activeSec = secId;
+              break;
+            }
+          }
+        }
+
+        // Highlight Desktop Link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('data-section') === activeSec) {
+            link.classList.add('text-teal-accent', 'bg-navy-900/50', 'border-navy-800/30');
+            link.classList.remove('text-navy-200');
+          } else {
+            link.classList.remove('text-teal-accent', 'bg-navy-900/50', 'border-navy-800/30');
+            link.classList.add('text-navy-200');
+          }
+        });
+      });
+
+      // 2. Profile Photo Fallback controller
+      const profileImg = document.getElementById('profile-img');
+      const fallbackContainer = document.getElementById('profile-fallback');
+      profileImg.onerror = function() {
+        if (profileImg.getAttribute('src') === "https://github.com/deepakkumar1115.png") {
+          // Attempt local file fallback
+          profileImg.setAttribute('src', 'profile.png');
+        } else {
+          // If local also fails, show full vector tactical compass fallback
+          profileImg.classList.add('hidden');
+          fallbackContainer.classList.remove('hidden');
+        }
+      };
+
+      // 3. Mobile Navigation Menu Toggle
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      mobileMenuToggle.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.setAttribute('data-lucide', 'x');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      });
+
+      // Close mobile menu on click link
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        });
+      });
+
+      // 4. Interactive Systems Explorer Data Swapper
+      const systemsData = {
+        ipms: {
+          title: "Integrated Platform Management System (IPMS)",
+          desc: "Real-time automated control and monitoring system for the submarine's propulsion, electrical power plant, auxiliary machinery, steering, damage control, and ventilation.",
+          status: "Managed",
+          icon: "cpu",
+          specs: [
+            "P75 Submarine class integration",
+            "Lifecycle support and hardware-in-the-loop maintenance",
+            "OEM coordination and diagnostics"
+          ]
+        },
+        apms: {
+          title: "APMS & MV/LV Switchboard Systems",
+          desc: "Critical marine power distribution networks designed for high resilience and silent operations under deep-sea conditions.",
+          status: "Refitted",
+          icon: "zap",
+          specs: [
+            "NGOPV switchboards monitoring & control",
+            "Successful CQAE quality inspections",
+            "Factory Acceptance Test (FAT) coordination & delivery"
+          ]
+        },
+        p75: {
+          title: "P75 Submarine Platform Commissioning",
+          desc: "Highly specialized submarine commissioning and sea trials crew training. Involves active operations of platform systems and direct technology transfers.",
+          status: "Commissioned",
+          icon: "anchor",
+          specs: [
+            "OEM training in France",
+            "P75 Scorpene class commissioning",
+            "Deep-sea mission preparation under high pressure"
+          ]
+        }
+      };
+
+      function switchSystem(systemId) {
+        // Toggle tab visual styles
+        document.querySelectorAll('.sys-tab').forEach(tab => {
+          const isSelected = tab.id === `tab-${systemId}`;
+          const iconBox = tab.querySelector('.sys-tab-icon-container');
+          const badge = tab.querySelector('.sys-tab-badge');
+          const arrow = tab.querySelector('.sys-tab-arrow');
+
+          if (isSelected) {
+            tab.className = "sys-tab w-full text-left p-5 rounded-xl border transition-all flex items-center gap-4 focus:outline-none cursor-pointer bg-navy-900 border-navy-800 text-white shadow-md shadow-navy-950/20";
+            iconBox.className = "sys-tab-icon-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border bg-navy-850 border-teal-accent/40 text-teal-accent";
+            badge.className = "sys-tab-badge inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/15 text-teal-accent";
+            arrow.className = "sys-tab-arrow w-4 h-4 shrink-0 transition-transform duration-300 text-teal-accent translate-x-1";
+          } else {
+            tab.className = "sys-tab w-full text-left p-5 rounded-xl border transition-all flex items-center gap-4 focus:outline-none cursor-pointer bg-white border-navy-100 text-navy-800 hover:border-navy-300 hover:bg-navy-50";
+            iconBox.className = "sys-tab-icon-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border bg-navy-50 border-navy-100 text-navy-600";
+            badge.className = "sys-tab-badge inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-navy-100 text-navy-600";
+            arrow.className = "sys-tab-arrow w-4 h-4 shrink-0 transition-transform duration-300 text-navy-300";
+          }
+        });
+
+        // Swap details with fade transition
+        const sys = systemsData[systemId];
+        const activeIcon = document.getElementById('active-sys-icon');
+        const activeTitle = document.getElementById('active-sys-title');
+        const activeStatus = document.getElementById('active-sys-status');
+        const activeDesc = document.getElementById('active-sys-desc');
+        const activeSpecs = document.getElementById('active-sys-specs');
+
+        // Apply visual updates
+        activeIcon.setAttribute('data-lucide', sys.icon);
+        activeTitle.innerText = sys.title;
+        activeStatus.innerText = sys.status;
+        activeDesc.innerText = sys.desc;
+
+        // Rebuild specs HTML
+        let specsHtml = '';
+        sys.specs.forEach(spec => {
+          specsHtml += `
+            <div class="flex items-center gap-3 p-3 rounded-lg bg-navy-50 border border-navy-100 text-xs sm:text-sm text-navy-800">
+              <div class="w-5 h-5 rounded-full bg-teal-accent/15 border border-teal-accent/25 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3 text-teal-accent"></i>
+              </div>
+              <span class="font-medium">${spec}</span>
+            </div>
+          `;
+        });
+        activeSpecs.innerHTML = specsHtml;
+
+        // Re-draw icons
+        lucide.createIcons();
+      }
+
+      // 5. Secure Contact Form Submission handler
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('form-submit-btn');
+        const successBanner = document.getElementById('form-success');
+        const errorBanner = document.getElementById('form-error');
+
+        const name = document.getElementById('form-name').value;
+        const email = document.getElementById('form-email').value;
+        const message = document.getElementById('form-message').value;
+
+        successBanner.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+
+        if (!name || !email || !message) {
+          errorBanner.classList.remove('hidden');
+          return;
+        }
+
+        // Simulate sending Packet
+        btn.disabled = true;
+        btn.innerHTML = `
+          <span class="w-4 h-4 border-2 border-navy-950 border-t-transparent rounded-full animate-spin"></span>
+          <span>Transmitting secure packet...</span>
+        `;
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = `
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Transmit Message</span>
+          `;
+          lucide.createIcons();
+
+          // Success feedback
+          successBanner.classList.remove('hidden');
+
+          // Reset inputs
+          document.getElementById('form-name').value = '';
+          document.getElementById('form-email').value = '';
+          document.getElementById('form-subject').value = '';
+          document.getElementById('form-message').value = '';
+        }, 1500);
+      }
+
+      // 6. Resume Printer Modal triggers
+      const printSheetModal = document.getElementById('print-sheet-modal');
+      const closePrintSheet = document.getElementById('close-print-sheet');
+
+      const triggerModalOpen = () => {
+        printSheetModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      };
+
+      const triggerModalClose = () => {
+        printSheetModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      document.getElementById('btn-print-cv').addEventListener('click', triggerModalOpen);
+      document.getElementById('btn-print-cv-mobile').addEventListener('click', triggerModalOpen);
+      document.getElementById('btn-print-cv-mobile-menu').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        triggerModalOpen();
+      });
+      closePrintSheet.addEventListener('click', triggerModalClose);
+    </script>
+  </body>
+</html>
